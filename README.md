@@ -5,13 +5,15 @@
 We apply Beck and Dilcher's signed row factorization (2021, Lemma 2) to prove Barry's A080100 conjecture for both descriptions of the vertical half (arXiv:2612.09989v1, §6, pp. 11–12). Both arrays have 2^{z(n)} odd entries in row n, where z(n) counts zeros in binary without leading zeros and z(0)=0. The triple on p. 12 multiplies each column series of the array on p. 11 by (1−4x²)^(−1/2). Rows one and two distinguish the vertical and horizontal families. For distinct positive integers p,q within either family, the counts first differ in row one if the parameters have opposite parity and otherwise one row past the largest power of two dividing |p−q|.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25829724](https://doi.org/10.5281/zenodo.25829724)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25829723](https://doi.org/10.5281/zenodo.25829723)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [barry-2026-sprugnoli-a080100-row-sums](https://mathesis-omega-research.apps.chrono-ai.fun/papers/barry-2026-sprugnoli-a080100-row-sums?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). First differences in odd-entry counts and Barry's A080100 conjecture for a Sprugnoli vertical half. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/barry-2026-sprugnoli-a080100-row-sums?version=3
+Haobo Ma, Wenlin Zhang (2026). First differences in odd-entry counts and Barry's A080100 conjecture for a Sprugnoli vertical half. Mathesis, version 3. https://doi.org/10.5281/zenodo.25829724
 
 ## Statement progress
 
