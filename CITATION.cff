@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "First differences in odd-entry counts and Barry's A080100 conjecture for a Sprugnoli vertical half"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-31"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/barry-2026-sprugnoli-a080100-row-sums?version=3"
+license: "CC-BY-4.0"

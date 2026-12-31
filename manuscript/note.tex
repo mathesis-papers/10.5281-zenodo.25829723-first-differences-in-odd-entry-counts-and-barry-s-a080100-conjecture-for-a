@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={First differences in odd-entry counts and Barry's A080100 conjecture for a Sprugnoli vertical half},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Parity of Sprugnoli arrays; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{First differences in odd-entry counts and Barry's A080100 conjecture for a Sprugnoli vertical half}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We apply Beck and Dilcher's signed row factorization (2021, Lemma~2)
+to prove Barry's A080100 conjecture for both descriptions of the
+vertical half (arXiv:2612.09989v1, \S6, pp.~11--12).
+Both arrays have $2^{z(n)}$ odd entries in row $n$, where $z(n)$ counts
+zeros in binary without leading zeros and $z(0)=0$. The triple on p.~12 multiplies
+each column series of the array on p.~11 by $(1-4x^2)^{-1/2}$.
+Rows one and two distinguish the vertical and horizontal families.
+For distinct positive integers $p,q$ within either family, the counts
+first differ in row one if the parameters have opposite parity and
+otherwise one row past the largest power of two dividing $|p-q|$.
+\end{abstract}
+
+\section{The two families}
+Barry writes \cite[\S6, p.~12]{half},
+``Taking this array modulo 2, gives row sums that we conjecture are
+the sequence A080100''. The array on p.~11 and the triple on p.~12
+give different integers with the same odd positions. Their counts
+also distinguish this half from every other array in Barry's two families.
+
+Triangle A051159 \cite{triangle} is given for integers $0\le b\le a$ by
+\[
+ T(a,b)=\binom{a\bmod 2}{b\bmod 2}
+             \binom{\lfloor a/2\rfloor}{\lfloor b/2\rfloor},
+\]
+with $\binom ab=0$ for $b>a$. For integers $p\ge1$ and $0\le k\le n$,
+we follow Examples~7
+and~8 \cite[\S8, pp.~16--17]{half} and write
+\[
+ V_p(n,k)=T(pn-k,(p-1)n),\qquad H_p(n,k)=T(pn,(p-1)n+k).
+\]
+Example~8 gives $(p-1)n+k$ where the opening of \S8 prints $(n-1)n+k$.
+At $p=1$, $H_1=T$ but $V_1(n,k)=T(n-k,0)=1$ and $T(2,1)=0$.
+
+Number bits from zero on the right. For $0\le b\le a$, Lucas's theorem modulo two
+\cite[p.~52]{lucas} \cite[journal version, Lemma~1 proof, (28), p.~9]{beck}
+says that $\binom ab$ is odd exactly when every set bit of $b$ occurs in $a$,
+equivalently when $b$ and $a-b$ add without a carry. The low-bit split
+gives Karttunen's observation \cite[Comments]{triangle} that $T(a,b)$
+has the parity of $\binom ab$. With $d=n-k$, this gives
+$\binom{(p-1)n+d}{d}$ for $V_p$ and $\binom{pn}{d}$ for $H_p$ modulo two.
+
+\begin{theorem}
+For integers $p\ge1$, $n\ge0$, let $v_p(n)$ count offsets $d\in\{0,\ldots,n\}$
+sharing no set bit with $(p-1)n$, and let $h_p(n)$ count offsets in that
+range whose set bits all occur in $pn$. Put $e=p\bmod 2$. Then
+$(v_p(1),v_p(2))=(1+e,2+e)$ and $(h_p(1),h_p(2))=(1+e,1+e)$.
+
+For either rule and distinct positive integers $p,q$, let $2^s$ be the
+largest power of two dividing $|p-q|$. The first unequal counts occur
+in row $1$ if $s=0$ and row $2^s+1$ otherwise. Their absolute difference
+is $1$ if $s=0$ and $1+e$ otherwise. The same offsets qualify for both parameters in each earlier row.
+\end{theorem}
+
+\begin{proof}
+Offset zero always qualifies. In row one both rules admit offset one
+exactly when $p$ is odd. In row two the tested numbers $2(p-1)$ and
+$2p$ are even, so only the rule for $v_p$ admits offset one. Both
+admit offset two exactly when $p$ is odd. This proves the two pairs
+and the case $s=0$, since row zero has just one offset.
+
+Suppose $s>0$. Replacing $p$ by $q$ changes the tested number by
+$(q-p)n$ in either rule. Below row $2^s$ only bits below $s$ occur
+in $d$, and those bits agree. At $n=2^s$ the change is divisible by
+$2^{2s}$, so bit $s$ still agrees. At $n=2^s+1$ the multiplier $n$
+is odd, so bit $s$ changes and all lower bits agree.
+Offsets below $2^s$ still contribute equally. Exactly one parameter
+admits $2^s$, and only that parameter can admit $2^s+1$. The extra
+bit needed for the latter is bit zero, admissible under either rule
+exactly when $p$ and $q$ are odd. This gives the claimed difference.
+\end{proof}
+
+Thus $v_p,h_p$ count odd entries in $V_p,H_p$ respectively. From row one to row two the horizontal count stays fixed,
+whereas the vertical count increases by one. The sequence determines
+both the family and the parameter. For example, $p=2$ and $q=10$
+agree within each family through row eight and separate by one in row nine.
+
+\section{The two halves}
+For $p=2$, A080100 \cite[Comments and Formula]{oeis} records the
+disjoint-bit count and the sums of the residues of $\binom{n+d}{d}$
+and $\binom{2n-k}{n}$, due to Cloitre and Barry respectively.
+Beck and Dilcher \cite[preprint, Theorem~1, (1.10), p.~3]{beck}
+identify the absolute value of the entry of their inverse matrix at
+$(n+1,n+1-d)$ with $\binom{n+d}{d}\bmod 2$.
+For $n>0$ their reversed row polynomial has a factor $1-t^{2^i}$
+for each set bit of $2^{\lfloor\log_2 n\rfloor+1}-1-n$,
+precisely the zero bits of $n$ \cite[preprint, Lemma~2, p.~8,
+and Corollary~6, p.~20]{beck}. Distinct subset sums allow us to
+replace each minus by a plus when taking absolute coefficients.
+
+The vertical product and count also occur in Ma and Zhang
+\cite[Lemma~1, (4), p.~2, and Corollaries~1--2, p.~3]{ballot}.
+Set $k=n-1$ and $j=d$ there for $n\ge1$. Their ballot coefficient
+reduces to $\binom{k+j+1}{j}\bmod 2$. The extra term here at $d=n$
+vanishes since $\binom{2n}{n}$ is even. Distinct exponents lift the
+product to a polynomial with coefficients zero or one in $\mathbb Z[t]$.
+
+\begin{corollary}
+Let $n\ge1$, let $Z$ and $I$ be the zero and one positions of its
+binary expansion without leading zeros, and put $h=\max I$.
+Count bits from the right starting at zero. For integers $0\le d\le n$, put $v_d=\binom{n+d}{d}\bmod 2$ and
+$w_d=\binom{2n}{d}\bmod 2$. In $\mathbb Z[t]$,
+\[
+ \sum_{d=0}^n v_dt^d=\prod_{i\in Z}(1+t^{2^i}),\qquad
+ \sum_{d=0}^n w_dt^d=\prod_{i\in I\setminus\{h\}}(1+t^{2^{i+1}}).
+\]
+Their values at one are $2^{|Z|}$ and $2^{|I|-1}$, respectively.
+For $n=0$ both polynomials are one.
+\end{corollary}
+
+\begin{proof}
+By Lucas's theorem, $d$ must avoid all set bits of $n$ for $v_d=1$.
+Every subset of $Z$ gives an offset below $2^h\le n$, and no higher
+position is possible. For the horizontal polynomial apply the full
+Pascal-row factorization of Shevelev \cite[Theorem~2, (6.3), p.~9]{shev}
+and Beck and Dilcher \cite[journal version, Lemma~1, p.~9]{beck} to
+row $2n$. Its bits are those of $n$ shifted left once. Truncating at
+degree $n$ drops exactly the leading-bit factor, since $2^{h+1}>n$
+and the remaining product has degree $2n-2^{h+1}<n$. It is the full
+polynomial of Pascal row $2n-2^{h+1}$.
+
+At one each factor contributes two. The horizontal count is half
+of Glaisher's full-row count \cite{glaisher}
+\cite[journal version, after Corollary~3, p.~14]{beck} by symmetry,
+since $\binom{2n}{n}=2\binom{2n-1}{n-1}$ for $n>0$.
+At zero both constant terms are $\binom00=1$.
+\end{proof}
+
+These are the offset polynomials of $V_2$ and $H_2$ modulo two.
+For example $n=10=(1010)_2$ gives $(1+t)(1+t^4)$ and $1+t^4$.
+
+\section{Reconciling the integer columns}
+Write $[x^n]$ for coefficient extraction. Let $C(y)=1+yC(y)^2$
+be the Catalan series and put $B=x^2C(x^2)$ and
+$D=(1-4x^2)^{-1/2}$ with $D(0)=1$. In Barry's convention
+\cite[\S2, p.~3]{half}, column $k$ of a Sprugnoli triple
+$(g,f_1,f_2)$ has series $g f_1^{k\bmod 2}(xf_2)^{\lfloor k/2\rfloor}$.
+The triple printed on p.~12 is $(D^2,x+B,xC(x^2))$.
+Its entry in position $(2,0)$ is four, whereas $V_2(2,0)=2$.
+The first product on p.~11 uses
+$(2n-k)\bmod 2=k\bmod 2$ in the top slot. The following simplification
+prints $k$. For $n$ even the lower index in that slot is zero, and for $n$ odd
+the factors $k$ and $k\bmod 2$ agree modulo two. At $(3,3)$ this
+substitution gives three in place of one.
+
+The next identity specializes Barry's summed columns
+\cite[proof of Proposition~10, pp.~18--19]{half} at $p=1$ there
+(the vertical $2p$-th array). From \cite[\S6, p.~10]{half},
+$g=1/(1-x)$, $a=1/(1+x)$ and $b(z)=1/(1-z)$ in Barry's notation.
+Thus $h=ga=1/(1-x^2)$. Writing $g(x)=g_e(x^2)+xg_o(x^2)$
+and similarly for $h$ gives $g_e=g_o=h_e=1/(1-z)$ and $h_o=0$.
+The inverse $\psi$ of $z(1-z)$ satisfies $\psi(x^2)=B$ since
+$B(1-B)=x^2$ and $B(0)=0$. Hence
+\[
+ J(z)=\frac{z\psi'(z)}{\psi(z)}=\frac{1-\psi(z)}{1-2\psi(z)},\qquad
+ U=\frac{J(x^2)}{1-B}=\frac{1}{1-2B}=D,\qquad W=(x+B)D.
+\]
+Here $(1-2B)^2=1-4x^2$. We give a direct coefficient proof.
+
+\begin{proposition}\label{integer}
+For integers $0\le k\le n$ and $m=2n-k$,
+\[
+ \binom{m\bmod 2}{n\bmod 2}
+ \binom{\lfloor m/2\rfloor}{\lfloor n/2\rfloor}
+ =[x^n]\,D\,(x+B)^{k\bmod 2} B^{\lfloor k/2\rfloor},
+\]
+where $[x^n]$ extracts the coefficient of $x^n$, $B=x^2C(x^2)$ for the Catalan series $C(y)=1+yC(y)^2$ and
+$D=(1-4x^2)^{-1/2}$ has constant term one.
+\end{proposition}
+
+\begin{proof}
+We first recall the column identity of Barry \cite[Example~11, p.~9]{central},
+also recorded in A092392 \cite{cat}. For $j\ge0$ put $K_j(y)=\sum_{r\ge j}\binom{2r-j}{r}y^r$ and $b=yC(y)$.
+An equivalent walk proof is in Ma and Zhang
+\cite[proof of Corollary~5, p.~5]{walk}. Their walk series
+$W_j(x)=\sum_{m\ge0}\binom{m}{(m+j)/2}x^m$ uses zero for nonintegral
+lower indices. Setting $m=2r-j$ gives $K_j(x^2)=x^j W_j(x)$.
+The binomial series gives $K_0=(1-4y)^{-1/2}$. Since
+$\binom{2r-1}{r}=\tfrac12\binom{2r}{r}$ for $r>0$,
+\[
+ K_1=(K_0-1)/2=K_0 b,\qquad b=(1-\sqrt{1-4y})/2.
+\]
+For $j\ge1$ Pascal's rule gives $K_j=K_{j+1}+yK_{j-1}$. In degree
+$r\ge j$ the two terms on the right contribute $\binom{2r-j-1}{r}$
+and $\binom{2r-j-1}{r-1}$, with the first zero at $r=j$.
+Since $b=b^2+y$, induction gives $K_j=K_0 b^j$.
+
+In column $2j$ of $V_2$ the odd rows vanish and the even rows give
+$K_j(x^2)=DB^j$. In column $2j+1$ the entries in rows $2r$ and $2r+1$
+are respectively $\binom{2r-j-1}{r}$ for $r\ge j+1$ and
+$\binom{2r-j}{r}$ for $r\ge j$. The column series is therefore
+$K_{j+1}(x^2)+xK_j(x^2)=(x+B)DB^j$.
+\end{proof}
+
+Every column of the p.~12 array $P$ is consequently $D$ times the corresponding column
+of $V_2$. The central binomial coefficients $\binom{2r}{r}$ are even
+for $r>0$ by the same halving identity, so $D\equiv1\pmod2$.
+Thus $P$ and $V_2$ have identical odd positions.
+
+Corollary~2 therefore proves the conjecture for both descriptions,
+with $z(0)=0$. Column zero forces the factor $D$ over the integers.
+Example~7 on p.~16 has this factor but uses $x(1+xC(x))$ in the
+middle. This gives $[x^3]Dx(1+xC(x))=3$ in column one instead of
+$V_2(3,1)=2$. The other three coefficients in that row come from
+$D,DB$ and $Dx(1+xC(x))B$, giving $(0,3,0,1)$ in place of
+$(0,2,0,1)$.
+
+\paragraph{The Rueppel triangle.}
+Barry \cite[\S9, p.~31]{rueppel} already states that
+$(1,xr(x))$ reduced entrywise modulo two has row sums A080100,
+where $xr(x)=\sum_{i\ge0}x^{2^i}$. Indeed $B=B^2+x^2$ gives
+$(x+B)^2=B$ modulo two, so column $k$ reduces to $(x+B)^k$.
+Iterating $x+B=x+(x+B)^2$ gives $x+B=xr(x)$ in $\mathbb F_2[[x]]$.
+This is the classical shifted Catalan parity criterion
+\cite[Theorem, p.~65]{ege} \cite[after Theorem~2.1, p.~3]{ds},
+also derived by Ma and Zhang \cite[\S2, p.~3]{hanna}
+\cite[Lemma~2, p.~2]{ballot}. Hanna's Catalan parity observation
+and reduced-power formula appear in \cite[14 November 2012]{oeis}.
+Deleting row and column zero gives $(r(x),xr(x))$, since
+$(xr(x))^{k+1}/x=r(x)(xr(x))^k$. Its count in row $n$ is therefore
+$2^{z(n+1)}$, as stated in \cite[p.~32]{rueppel}.
+
+\paragraph{Formal scope.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/8c0882451d2e03e7c9505dc73c26dc24df23c778/D5/S1/Recurrence/Algebraic/BarryA080100.lean}{Lean source \texttt{BarryA080100.lean}},
+\texttt{vertical\_residue} proves equality of entry residues for $k\le n$,
+and \texttt{result} proves both row counts for every natural $n$.
+The proof uses the integral shifted Catalan series and its equation
+from the \href{https://github.com/the-omega-institute/trureturing/blob/8c0882451d2e03e7c9505dc73c26dc24df23c778/D5/S1/Recurrence/Invariants/CatalanCompositionSquareParity.lean}{same module}
+used in \cite[p.~5]{hanna} and linked in \cite[\S4, p.~5]{ballot}.
+In that module \texttt{binary\_catalan} gives the power-of-two support.
+The parameter comparisons, polynomial products, integer columns
+and shifted row count have written proofs above. The accompanying
+program checks finite rows by binomial evaluation and series multiplication.
+This result was found with trureturing, the authors' AI orchestration system; its Codex agents wrote the proof and the Lean formalization, and the note is deposited only after an independent review passes it.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{triangle} OEIS Foundation Inc., \href{https://oeis.org/A051159/internal}{A051159},
+revision 146, comment by Antti Karttunen.
+\bibitem{central} Paul Barry, \emph{On the Central Coefficients of Riordan Matrices},
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL16/Barry1/barry242.pdf}{J. Integer Seq. 16 (2013), Article 13.5.1}.
+\bibitem{cat} OEIS Foundation Inc., \href{https://oeis.org/A092392/internal}{A092392},
+formulas by Paul Barry (23 April and 24 June 2005).
+\raggedright
+\bibitem{half} Paul Barry, \emph{On the vertical and horizontal halves of a Sprugnoli array}
+(2026). \href{https://arxiv.org/pdf/2612.09989v1}{arXiv:2612.09989v1}.
+\bibitem{oeis} Reinhard Zumkeller and contributors, \emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A080100/internal}{A080100}, revision 43.
+Formulas by Benoit Cloitre (6 March 2004) and Paul Barry (13 December 2004).
+\bibitem{beck} George Beck and Karl Dilcher, \emph{A Matrix Related to Stern Polynomials and the Prouhet-Thue-Morse Sequence}
+(2021). \href{https://arxiv.org/pdf/2106.10400v1}{arXiv:2106.10400v1}, pp.~8, 20.
+\href{https://math.colgate.edu/~integers/w42/w42.pdf}{Integers 22 (2022), A42},
+Lemma~2 (29), p.~10, and Corollary~6 (67)--(68), pp.~23--24.
+\bibitem{rueppel} Paul Barry, \emph{Some observations on the Rueppel sequence}
+(2020). \href{https://arxiv.org/pdf/2005.04066v2}{arXiv:2005.04066v2}.
+\bibitem{ballot} Haobo Ma and Wenlin Zhang,
+\emph{OEIS A323206, COMMENTS (revision 52): Proof of Luschny's parity conjecture and binary consequences},
+v2 (2026). \href{https://doi.org/10.5281/zenodo.24407820}{doi:10.5281/zenodo.24407820}.
+\bibitem{lucas} \'Edouard Lucas,
+\emph{Sur les congruences des nombres eul\'eriens et des coefficients diff\'erentiels des fonctions trigonom\'etriques suivant un module premier},
+\href{https://www.numdam.org/item/BSMF_1878__6__49_1.pdf}{Bull. Soc. Math. France 6 (1878), 49--54}.
+\bibitem{shev} Vladimir Shevelev,
+\emph{On Stephan's conjectures concerning Pascal triangle modulo 2 and their polynomial generalization}
+(2012). \href{https://arxiv.org/pdf/1011.6083v4}{arXiv:1011.6083v4}.
+\bibitem{glaisher} J.~W.~L. Glaisher,
+\emph{On the residue of a binomial-theorem coefficient with respect to a prime modulus},
+\href{https://zbmath.org/2670385}{Quart. J. Pure Appl. Math. 30 (1899), 150--156}.
+\bibitem{walk} Haobo Ma and Wenlin Zhang,
+\emph{Sharp order and degree bounds for Mathar's conjectured recurrence on Barry's Catalan diagonals},
+v3 (2026). \href{https://doi.org/10.5281/zenodo.25440611}{doi:10.5281/zenodo.25440611}.
+\bibitem{hanna} Haobo Ma and Wenlin Zhang,
+\emph{Proof of the modulo-six and parity conjectures in OEIS A378258, Comments},
+v2 (2026). \href{https://doi.org/10.5281/zenodo.23965149}{doi:10.5281/zenodo.23965149}.
+\bibitem{ege} \"Omer E\u{g}ecio\u{g}lu,
+\emph{The parity of the Catalan numbers via lattice paths},
+\href{https://www.mathstat.dal.ca/FQ/Scanned/21-1/egecioglu.pdf}{Fibonacci Quart. 21 (1983), 65--66}.
+\bibitem{ds} Emeric Deutsch and Bruce E. Sagan,
+\emph{Congruences for Catalan and Motzkin numbers and related sequences}
+(2004). \href{https://arxiv.org/pdf/math/0407326v1}{arXiv:math/0407326v1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
